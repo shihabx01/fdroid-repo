@@ -319,11 +319,13 @@ def build_site(cfg: dict[str, Any], synced: list[dict[str, Any]]) -> None:
       border-radius: 10px;
       padding: 10px 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      word-break: break-all;
+      font-size: 11.5px;
+      overflow-wrap: anywhere;
       color: #dbe3f0;
       margin-top: 8px;
+      cursor: pointer;
     }}
+    .field:active {{ border-color: var(--accent2); }}
     .label {{ font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 12px; }}
     .qr-box {{
       background: #fff;
@@ -380,10 +382,10 @@ def build_site(cfg: dict[str, Any], synced: list[dict[str, Any]]) -> None:
         <h1>{cfg['repo']['name']}</h1>
         <p class="sub">{cfg['repo']['description']}</p>
         <a class="cta" href="{fdroid_uri}">+ Add to F-Droid / Droid-ify</a>
-        <div class="label">Repository URL</div>
-        <div class="field">{repo_url}</div>
-        <div class="label">SHA-256 Fingerprint</div>
-        <div class="field">{fp_spaced}</div>
+        <div class="label">Repository URL (tap to copy)</div>
+        <div class="field" onclick="navigator.clipboard?.writeText('{repo_url}');this.style.borderColor='#22c55e'">{repo_url}</div>
+        <div class="label">SHA-256 Fingerprint (tap to copy)</div>
+        <div class="field" onclick="navigator.clipboard?.writeText('{fp}');this.style.borderColor='#22c55e'">{fp_spaced}</div>
       </div>
       <div class="qr-box">
         <img src="repo-qr.png" alt="Scan to add F-Droid repo" />
