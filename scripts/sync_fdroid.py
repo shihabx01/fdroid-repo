@@ -121,6 +121,25 @@ def sync_apps(cfg: dict[str, Any]) -> list[dict[str, Any]]:
             print(f"    Note: could not fetch Fastlane icon ({exc}); fdroidserver will extract APK icon")
             has_icon = False
 
+        # Sync phoneScreenshots if present in Fastlane metadata
+        try:
+            shots_api = f"https://api.github.com/repos/{gh_repo}/contents/fastlane/metadata/android/en-US/images/phoneScreenshots"
+            r = requests.get(shots_api, headers=gh_headers(), timeout=20)
+            if r.status_code == 200 and isinstance(r.json(), list):
+                shots_dir = icon_dir / "phoneScreenshots"
+                shots_dir.mkdir(parents=True, exist_ok=True)
+                count = 0
+                for item in r.json():
+                    sname = item.get("name", "")
+                    dl = item.get("download_url")
+                    if dl and sname.lower().endswith((".png", ".jpg", ".jpeg")):
+                        download_file(dl, shots_dir / sname)
+                        count += 1
+                if count:
+                    print(f"    Downloaded {count} phoneScreenshot(s)")
+        except Exception as exc:
+            print(f"    Note: skipped phoneScreenshots ({exc})")
+
         meta_yml = {
             "Categories": app.get("categories", ["Internet"]),
             "License": app.get("license", "Unknown"),
