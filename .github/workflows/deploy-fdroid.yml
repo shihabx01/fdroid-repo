@@ -38,8 +38,8 @@ jobs:
 
       - name: Install fdroidserver and dependencies
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq apksigner aapt2
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          echo "$BUILD_TOOLS" >> "$GITHUB_PATH"
           python3 -m pip install --upgrade pip
           python3 -m pip install fdroidserver requests PyYAML "qrcode[pil]" Pillow
 
