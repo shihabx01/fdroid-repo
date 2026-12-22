@@ -1,0 +1,30 @@
+{
+  "repo": {
+    "name": "Shihab Mahmud F-Droid Repo",
+    "description": "Official F-Droid repository for free, ad-free & open-source Android apps by Shihab Mahmud — TubePrime, MusePrime & more.",
+    "url": "https://shihabx01.github.io/fdroid-repo/repo",
+    "website": "https://shihabx01.github.io/fdroid-repo/",
+    "author": "Shihab Mahmud",
+    "fingerprint": "BF3BB2C3F6E30431A43DD18329390481E735AD25F5568FD593FCD03B73801591"
+  },
+  "apps": [
+    {
+      "id": "com.tubeprime.app",
+      "repo": "shihabx01/tubeprime",
+      "name": "TubePrime",
+      "license": "GPL-3.0-only",
+      "categories": ["Multimedia", "Internet"],
+      "apk_patterns": ["arm64-v8a\\.apk$", "armeabi-v7a\\.apk$", "universal\\.apk$"],
+      "summary": "Ad-free open-source YouTube & Music client with Classic Flat & Liquid Glass UI"
+    },
+    {
+      "id": "com.museprime.app",
+      "repo": "shihabx01/museprime",
+      "name": "MusePrime",
+      "license": "Apache-2.0",
+      "categories": ["Internet", "Productivity"],
+      "apk_patterns": ["\\.apk$"],
+      "summary": "Multi-account Muse client with isolated sessions and one-click switching"
+    }
+  ]
+}

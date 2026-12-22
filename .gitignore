@@ -1,0 +1,6 @@
+work/
+site/
+__pycache__/
+*.pyc
+*.p12
+*.jks

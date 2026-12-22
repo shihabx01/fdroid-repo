@@ -1,0 +1,86 @@
+name: Sync & Deploy F-Droid Repository
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    # Auto-sync latest releases from TubePrime, MusePrime & future apps every 6 hours
+    - cron: "0 */6 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-sync:
+    name: Build Signed F-Droid Index
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install fdroidserver and dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq apksigner aapt2
+          python3 -m pip install --upgrade pip
+          python3 -m pip install fdroidserver requests PyYAML "qrcode[pil]" Pillow
+
+      - name: Restore permanent F-Droid signing keystore
+        env:
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p work/fdroid
+          echo "$FDROID_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > work/fdroid/keystore.p12
+          chmod 600 work/fdroid/keystore.p12
+
+      - name: Sync GitHub Release APKs & generate F-Droid index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FDROID_KEY_ALIAS: ${{ secrets.FDROID_KEY_ALIAS }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+          FDROID_KEY_PASS: ${{ secrets.FDROID_KEY_PASS }}
+        run: python3 scripts/sync_fdroid.py
+
+      - name: Verify signed F-Droid index files exist
+        run: |
+          ls -lh site/index.html site/repo-qr.png site/repo/
+          test -s site/repo/index-v1.jar
+          test -s site/repo/entry.jar
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build-and-sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
