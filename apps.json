@@ -14,7 +14,7 @@
       "name": "TubePrime",
       "license": "GPL-3.0-only",
       "categories": ["Multimedia", "Internet"],
-      "apk_patterns": ["arm64-v8a\\.apk$", "armeabi-v7a\\.apk$", "universal\\.apk$"],
+      "apk_patterns": ["_fdroid_arm64-v8a\\.apk$", "_fdroid_armeabi-v7a\\.apk$"],
       "summary": "Ad-free open-source YouTube & Music client with Classic Flat & Liquid Glass UI"
     },
     {
