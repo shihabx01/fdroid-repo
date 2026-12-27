@@ -1,7 +1,7 @@
 {
   "repo": {
     "name": "Shihab Mahmud F-Droid Repo",
-    "description": "Official F-Droid repository for free, ad-free & open-source Android apps by Shihab Mahmud — TubePrime, MusePrime & more.",
+    "description": "Official F-Droid repository for Android apps by Shihab Mahmud — TubePrime, MusePrime, SalesMate & more.",
     "url": "https://shihabx01.github.io/fdroid-repo/repo",
     "website": "https://shihabx01.github.io/fdroid-repo/",
     "author": "Shihab Mahmud",
@@ -13,8 +13,14 @@
       "repo": "shihabx01/tubeprime",
       "name": "TubePrime",
       "license": "GPL-3.0-only",
-      "categories": ["Multimedia", "Internet"],
-      "apk_patterns": ["_fdroid_arm64-v8a\\.apk$", "_fdroid_armeabi-v7a\\.apk$"],
+      "categories": [
+        "Multimedia",
+        "Internet"
+      ],
+      "apk_patterns": [
+        "_fdroid_arm64-v8a\\.apk$",
+        "_fdroid_armeabi-v7a\\.apk$"
+      ],
       "summary": "Ad-free open-source YouTube & Music client with Classic Flat & Liquid Glass UI"
     },
     {
@@ -22,9 +28,42 @@
       "repo": "shihabx01/museprime",
       "name": "MusePrime",
       "license": "Apache-2.0",
-      "categories": ["Internet", "Productivity"],
-      "apk_patterns": ["\\.apk$"],
+      "categories": [
+        "Internet",
+        "Productivity"
+      ],
+      "apk_patterns": [
+        "\\.apk$"
+      ],
       "summary": "Multi-account Muse client with isolated sessions and one-click switching"
+    },
+    {
+      "id": "com.salesmate.salesmate_app.cloud",
+      "repo": "shihabx01/salesmate-releases",
+      "name": "SalesMate",
+      "license": "Proprietary",
+      "categories": [
+        "Internet",
+        "Productivity"
+      ],
+      "apk_patterns": [
+        "SalesMate-CloudOnly\\.apk$"
+      ],
+      "summary": "24/7 AI Sales Agent for Facebook & Messenger — Auto-Reply, Orders, bKash & Steadfast"
+    },
+    {
+      "id": "com.salesmate.salesmate_app",
+      "repo": "shihabx01/salesmate-releases",
+      "name": "SalesMate Pro",
+      "license": "Proprietary",
+      "categories": [
+        "Internet",
+        "Productivity"
+      ],
+      "apk_patterns": [
+        "^SalesMate\\.apk$"
+      ],
+      "summary": "SalesMate Full Edition with on-device WhatsApp, Messenger & Instagram auto-reply"
     }
   ]
 }
