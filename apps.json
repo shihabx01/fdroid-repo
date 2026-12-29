@@ -47,7 +47,8 @@
         "Productivity"
       ],
       "apk_patterns": [
-        "SalesMate-CloudOnly\\.apk$"
+        "SalesMate-CloudOnly-arm64-v8a\\.apk$",
+        "SalesMate-CloudOnly-armeabi-v7a\\.apk$"
       ],
       "summary": "24/7 AI Sales Agent for Facebook & Messenger — Auto-Reply, Orders, bKash & Steadfast"
     },
@@ -61,7 +62,8 @@
         "Productivity"
       ],
       "apk_patterns": [
-        "^SalesMate\\.apk$"
+        "^SalesMate-arm64-v8a\\.apk$",
+        "^SalesMate-armeabi-v7a\\.apk$"
       ],
       "summary": "SalesMate Full Edition with on-device WhatsApp, Messenger & Instagram auto-reply"
     }
