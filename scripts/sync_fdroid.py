@@ -90,6 +90,7 @@ def sync_apps(cfg: dict[str, Any]) -> list[dict[str, Any]]:
         release_url = release.get("html_url", f"https://github.com/{gh_repo}/releases")
         assets = release.get("assets", [])
 
+        safe_tag = re.sub(r"[^A-Za-z0-9._-]+", "", tag or "")
         patterns = [re.compile(p, re.IGNORECASE) for p in app["apk_patterns"]]
         downloaded_apks: list[str] = []
         for asset in assets:
@@ -97,18 +98,25 @@ def sync_apps(cfg: dict[str, Any]) -> list[dict[str, Any]]:
             if not name.lower().endswith(".apk"):
                 continue
             if any(p.search(name) for p in patterns):
-                dst = REPO_DIR / name
-                print(f"    Downloading {name} ...")
+                # Append release tag to filename if not already present so new releases never
+                # overwrite an older APK URL and cause F-Droid "Hash not matching" errors.
+                if safe_tag and safe_tag.lower() not in name.lower():
+                    stem = name[:-4]
+                    target_name = f"{stem}-{safe_tag}.apk"
+                else:
+                    target_name = name
+                dst = REPO_DIR / target_name
+                print(f"    Downloading {name} -> {target_name} ...")
                 download_file(asset["browser_download_url"], dst)
-                downloaded_apks.append(name)
+                downloaded_apks.append(target_name)
 
         if not downloaded_apks:
             print(f"    WARNING: No matching APK assets found for {gh_repo} ({tag})")
             continue
 
         raw_base = f"https://raw.githubusercontent.com/{gh_repo}/main/fastlane/metadata/android/en-US"
-        title = fetch_text_optional(f"{raw_base}/title.txt") or app["name"]
-        summary = fetch_text_optional(f"{raw_base}/short_description.txt") or app["summary"]
+        title = app.get("name") or fetch_text_optional(f"{raw_base}/title.txt") or pkg
+        summary = app.get("summary") or fetch_text_optional(f"{raw_base}/short_description.txt") or title
         description = fetch_text_optional(f"{raw_base}/full_description.txt") or summary
 
         icon_dir = META_DIR / pkg / "en-US"
